@@ -1,0 +1,135 @@
+import React, { useState } from "react";
+
+function Homepage({ onStart }) {
+  const [selectedSphere, setSelectedSphere] = useState(null);
+  const [isStarting, setIsStarting] = useState(false);
+
+  const spheres = [
+    {
+      name: "Atmosphere",
+      image: "sphere-atmosphere.png",
+      icon: "☁️",
+      color: "#d8eff2",
+      description: "The atmosphere is the layer of gases surrounding Earth. It protects life, regulates temperature, and provides the air we breathe.",
+      topics: ["Troposphere", "Stratosphere", "Mesosphere"]
+    },
+    {
+      name: "Hydrosphere",
+      image: "sphere-hydrosphere.png",
+      icon: "🌊",
+      color: "#cdeee9",
+      description: "The hydrosphere includes all the water on Earth, from oceans and rivers to ice and underground water.",
+      topics: ["Oceans", "Rivers & Lakes", "Ice & Glaciers"]
+    },
+    {
+      name: "Geosphere",
+      image: "sphere-geosphere.png",
+      icon: "⛰️",
+      color: "#eee9e7",
+      description: "The geosphere is the solid part of Earth, from the ground beneath our feet to the planet's deep interior.",
+      topics: ["Crust", "Mantle", "Core"]
+    },
+    {
+      name: "Biosphere",
+      image: "sphere-biosphere.png",
+      icon: "🌳",
+      color: "#e1efdf",
+      description: "The biosphere includes all living things on Earth and the places where life exists.",
+      topics: ["Plants", "Animals", "Microorganisms"]
+    }
+  ];
+
+  function handleSphereClick(name) {
+    setSelectedSphere(name);
+  }
+
+  function handleStart() {
+    if (!selectedSphere || isStarting) return;
+
+    setIsStarting(true);
+    onStart(selectedSphere);
+  }
+
+  const activeSphere = spheres.find(({ name }) => name === selectedSphere);
+
+  return (
+    <div
+      className="homepage"
+      style={{
+        backgroundImage: `linear-gradient(rgba(245, 247, 246, 0.58), rgba(245, 247, 246, 0.58)), url("${process.env.PUBLIC_URL}/assets/homepage.jpg")`
+      }}
+    >
+      <header className="homepage-header">
+        <span className="homepage-menu-icon" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        <h1>EARTH<span>SCAPE</span></h1>
+        <span className="homepage-header-icon" aria-hidden="true">🌎</span>
+      </header>
+
+      {activeSphere ? (
+        <section className="sphere-intro" aria-labelledby="sphere-intro-title">
+          <span className="sphere-intro-icon" role="img" aria-label={activeSphere.name}>
+            {activeSphere.icon}
+          </span>
+          <p className="sphere-intro-eyebrow">DISCOVER EARTH</p>
+          <h2 id="sphere-intro-title">{activeSphere.name}</h2>
+          <p className="sphere-intro-description">{activeSphere.description}</p>
+          <h3>What will you explore?</h3>
+          <ol className="sphere-intro-topics">
+            {activeSphere.topics.map((topic) => <li key={topic}>{topic}</li>)}
+          </ol>
+          <button
+            className="start-exploration-button"
+            type="button"
+            disabled={isStarting}
+            onClick={handleStart}
+          >
+            START EXPLORATION <span aria-hidden="true">→</span>
+          </button>
+          <button
+            className="change-sphere-button"
+            type="button"
+            onClick={() => setSelectedSphere(null)}
+          >
+            Choose a different sphere
+          </button>
+        </section>
+      ) : (
+        <section className="sphere-selection">
+          <h2 className="sphere-selection-title">Explore Earth's<br />Four Spheres</h2>
+          <p className="sphere-selection-description">
+            Discover the wonders of our planet. Choose a sphere and start exploring!
+          </p>
+          <p className="sphere-selection-badge">
+            <span aria-hidden="true">✦</span> Nature Explorer · 9 discoveries
+          </p>
+          <div className="sphere-buttons">
+            {spheres.map(({ name, image, color }) => (
+              <button
+                key={name}
+                className="sphere-card"
+                type="button"
+                style={{ backgroundColor: color }}
+                aria-label={`Explore ${name}`}
+                onClick={() => handleSphereClick(name)}
+              >
+                <img
+                  className="sphere-card-image"
+                  src={`${process.env.PUBLIC_URL}/assets/${image}`}
+                  alt=""
+                />
+                <span className="sphere-card-name">{name}</span>
+                <span className="sphere-card-cta">EXPLORE <span aria-hidden="true">→</span></span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+export default Homepage;

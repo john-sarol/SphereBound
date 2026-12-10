@@ -1,0 +1,1297 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5ee;
+    color: #24372a;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    height: 70px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #203c2d;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.hamburger {
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    width: 40px;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: #a8d78f;
+}
+
+.nav-user {
+    margin-left: auto;
+    font-size: 13px;
+    color: #c9e0c5;
+}
+
+/* SIDEBAR */
+
+.side-menu {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 0;
+    height: calc(100vh - 70px);
+    background: #f8fbf5;
+    overflow: hidden;
+    z-index: 60;
+    transition: width 0.3s ease;
+    box-shadow: 5px 10px 25px #00000015;
+}
+
+.side-menu.open {
+    width: 270px;
+}
+
+.menu-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 30px 22px;
+    min-width: 270px;
+    background: #e4efdf;
+}
+
+.menu-profile > span {
+    font-size: 38px;
+}
+
+.menu-profile h3 {
+    font-size: 15px;
+}
+
+.menu-profile p {
+    font-size: 12px;
+    color: #68816a;
+    margin-top: 5px;
+}
+
+.side-menu > button {
+    display: block;
+    text-align: left;
+    width: 270px;
+    padding: 18px 25px;
+    background: transparent;
+    color: #405746;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.side-menu > button:hover {
+    background: #e8f0e4;
+    padding-left: 32px;
+}
+
+.menu-divider {
+    height: 1px;
+    background: #dce6d8;
+    margin: 10px 20px;
+    width: 230px;
+}
+
+.side-menu .logout-button {
+    color: #b74e4e;
+}
+
+.menu-backdrop {
+    position: fixed;
+    inset: 70px 0 0;
+    z-index: 55;
+    background: #15271b55;
+}
+
+/* GENERAL */
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #6d9771;
+}
+
+/* LOGIN AND REGISTER */
+
+.auth-page {
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top left, #d6e9ce, transparent 45%),
+        radial-gradient(circle at bottom right, #b6d4b0, transparent 45%),
+        #eaf1e6;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 45px 38px;
+    background: #ffffffd9;
+    border: 1px solid white;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px #294b3020;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-icon {
+    font-size: 65px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.auth-card h1 {
+    text-align: center;
+    color: #284b35;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    text-align: center;
+    font-size: 13px;
+    color: #829083;
+    margin-bottom: 30px;
+}
+
+.auth-card label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #45634b;
+    margin-bottom: 8px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8e4d4;
+    background: #f8faf6;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    outline: none;
+    font-size: 13px;
+}
+
+.auth-card input:focus {
+    border-color: #6c9b6e;
+    box-shadow: 0 0 0 3px #8ebc8b30;
+}
+
+.auth-submit {
+    background: #315d3d;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.auth-submit:hover {
+    background: #47764e;
+}
+
+.auth-switch {
+    margin: 25px 0 0 !important;
+    font-size: 12px;
+    color: #718071;
+}
+
+.auth-switch button {
+    background: transparent;
+    color: #397348;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.form-error {
+    color: #c24e4e !important;
+    text-align: left !important;
+    font-size: 12px !important;
+    margin: -10px 0 15px !important;
+}
+
+/* HOMEPAGE */
+
+.home-page {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 30px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.05;
+    margin: 20px 0;
+    color: #254b35;
+}
+
+.hero p {
+    color: #718071;
+    line-height: 1.7;
+}
+
+.hero-rank {
+    display: inline-block;
+    background: #e1eddb;
+    color: #416747;
+    border-radius: 25px;
+    padding: 11px 18px;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.sphere-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.sphere-card {
+    min-height: 240px;
+    padding: 25px 15px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    transition: 0.25s;
+    color: #253c2c;
+}
+
+.sphere-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 25px #00000018;
+}
+
+.sphere-icon {
+    font-size: 65px;
+}
+
+.sphere-card h2 {
+    font-size: 19px;
+}
+
+.sphere-card > span:last-child {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.atmosphere {
+    background: linear-gradient(145deg, #c5e9f5, #8dc5df);
+}
+
+.hydrosphere {
+    background: linear-gradient(145deg, #c2eaf1, #76c6d9);
+}
+
+.geosphere {
+    background: linear-gradient(145deg, #e6d6b9, #c6a77e);
+}
+
+.biosphere {
+    background: linear-gradient(145deg, #d3edc7, #9bc58b);
+}
+
+/* INTRODUCTION */
+
+.intro-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+.back-button {
+    background: transparent;
+    color: #45634b;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.intro-card {
+    padding: 65px 45px;
+    border-radius: 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #e1f1d8, #b5d8a6);
+}
+
+.intro-icon {
+    display: block;
+    font-size: 90px;
+    margin-bottom: 20px;
+}
+
+.intro-card h1 {
+    font-size: 45px;
+    margin: 15px 0;
+    color: #284b32;
+}
+
+.intro-card > p {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    line-height: 1.8;
+    color: #536a55;
+}
+
+.intro-card h3 {
+    margin-bottom: 18px;
+}
+
+.environment-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.environment-list span {
+    background: #ffffff99;
+    padding: 12px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.start-button {
+    background: #244c34;
+    color: white;
+    padding: 16px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.start-button:hover {
+    background: #376c47;
+    transform: scale(1.04);
+}
+
+/* CONTENT PAGES */
+
+.content-page {
+    max-width: 1050px;
+    margin: auto;
+    padding: 55px 30px;
+}
+
+.page-heading {
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    font-size: 38px;
+    color: #294a34;
+    margin: 12px 0;
+}
+
+.page-heading p {
+    color: #778579;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* DISCOVERY COLLECTION */
+
+.collection-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: #e0edd9;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    color: #46664b;
+}
+
+.collection-summary strong {
+    font-size: 32px;
+}
+
+.collection-summary span {
+    font-size: 13px;
+}
+
+.discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.discovery-card {
+    width: 100%;
+    text-align: center;
+    background: white;
+    color: #314b37;
+    border: 1px solid #e3e9df;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px #00000008;
+    transition: 0.2s;
+}
+
+.discovery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px #00000012;
+}
+
+.discovery-card-front {
+    min-height: 200px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #e4f0dc, #c5dfb8);
+}
+
+.discovery-card-front > span {
+    font-size: 65px;
+    margin-bottom: 12px;
+}
+
+.discovery-card-front h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.discovery-card-front small {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #66806a;
+}
+
+.discovery-details {
+    padding: 22px;
+    text-align: left;
+    background: #ffffff;
+    animation: reveal 0.2s ease;
+}
+
+.detail-tag {
+    display: inline-block;
+    background: #e3efdd;
+    color: #47704c;
+    padding: 7px 12px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.discovery-details h3 {
+    margin: 12px 0;
+    color: #31543a;
+    font-size: 20px;
+}
+
+.discovery-details p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #748175;
+    margin-bottom: 12px;
+}
+
+.discovery-details small {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #8a9b89;
+}
+
+.empty-state {
+    background: white;
+    padding: 65px 25px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.empty-state > span {
+    display: block;
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.empty-state h2 {
+    color: #31543a;
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    color: #7d897e;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0 auto 25px;
+}
+
+/* PROFILE */
+
+.profile-card {
+    max-width: 700px;
+    margin: 0 auto 45px;
+    padding: 40px;
+    border-radius: 22px;
+    text-align: center;
+    background: linear-gradient(145deg, #e0eed8, #c4dfb8);
+}
+
+.profile-avatar {
+    display: block;
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.profile-card > h2 {
+    font-size: 23px;
+    color: #294b35;
+}
+
+.rank-icon {
+    display: block;
+    font-size: 70px;
+    margin: 20px 0 5px;
+}
+
+.profile-card > h1 {
+    color: #315c3b;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.profile-stats div {
+    background: #ffffffaa;
+    padding: 20px 10px;
+    border-radius: 12px;
+}
+
+.profile-stats strong {
+    display: block;
+    font-size: 27px;
+    color: #315c3b;
+}
+
+.profile-stats span {
+    display: block;
+    font-size: 10px;
+    color: #718071;
+    margin-top: 6px;
+}
+
+.rank-progress {
+    background: #ffffffaa;
+    padding: 22px;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #526c54;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #dce7d7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #5d9b61;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.rank-progress p {
+    font-size: 11px;
+    color: #718071;
+    margin-top: 12px;
+}
+
+.profile-section {
+    max-width: 700px;
+    margin: auto;
+}
+
+.profile-section h2 {
+    color: #31543a;
+    margin-bottom: 25px;
+}
+
+.sphere-progress {
+    margin-bottom: 22px;
+}
+
+.sphere-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: #536a55;
+}
+
+/* ABOUT */
+
+.about-card {
+    background: white;
+    border-radius: 20px;
+    padding: 45px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.about-card > span {
+    display: block;
+    font-size: 75px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.about-card h2 {
+    text-align: center;
+    color: #31543a;
+    margin-bottom: 25px;
+}
+
+.about-card p {
+    color: #718071;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+/* EXPLORATION */
+
+.exploration-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 25px;
+}
+
+.exploration-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.exploration-header h1 {
+    font-size: 30px;
+    color: #294a34;
+    margin-top: 7px;
+}
+
+.exit-button {
+    background: #e0e9dc;
+    color: #38533d;
+    padding: 12px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.environment-progress {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.progress-step {
+    flex: 1;
+    padding: 12px 5px;
+    background: #e2e9de;
+    border-radius: 10px;
+    font-size: 12px;
+    text-align: center;
+    color: #68786a;
+}
+
+.progress-step.active {
+    background: #c5e1b7;
+    color: #264b2c;
+    font-weight: bold;
+}
+
+.progress-step.completed {
+    background: #e0eed8;
+    color: #47704c;
+}
+
+/* GAME WORLD */
+
+.game-viewport {
+    width: 100%;
+    height: 440px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #b8dcae;
+    box-shadow: 0 10px 30px #00000015;
+}
+
+.game-world {
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    transition: transform 0.04s linear;
+}
+
+.scene-panel {
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    border-right: 2px solid #ffffff20;
+}
+
+.scene-panel::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 190px;
+    bottom: 55px;
+    left: -100px;
+    border-radius: 50%;
+    background: #ffffff20;
+}
+
+.scene-panel::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 160px;
+    bottom: 45px;
+    right: -150px;
+    border-radius: 50%;
+    background: #0000000c;
+}
+
+.forest {
+    background: linear-gradient(180deg, #a8d9d9, #d2e9b5 55%, #86b87a);
+}
+
+.grassland {
+    background: linear-gradient(180deg, #a9d9e7, #e8df9d 55%, #c6b96d);
+}
+
+.wetland {
+    background: linear-gradient(180deg, #a8dce1, #b6d9bb 55%, #6eaa8c);
+}
+
+.troposphere {
+    background: linear-gradient(180deg, #76bce6, #d9eff7);
+}
+
+.stratosphere {
+    background: linear-gradient(180deg, #6289b5, #d6d7e9);
+}
+
+.mesosphere {
+    background: linear-gradient(180deg, #283b65, #8998bb);
+}
+
+.ocean {
+    background: linear-gradient(180deg, #80d5e9, #167d9e);
+}
+
+.river {
+    background: linear-gradient(180deg, #9bd8df, #398da0);
+}
+
+.lake {
+    background: linear-gradient(180deg, #b2e1e4, #63a9a3);
+}
+
+.mountain {
+    background: linear-gradient(180deg, #b8d9e6, #b3a17e);
+}
+
+.volcano {
+    background: linear-gradient(180deg, #e6b49a, #755c52);
+}
+
+.core {
+    background: linear-gradient(180deg, #6c423b, #e47b3c);
+}
+
+.scene-label {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #ffffffd9;
+    text-shadow: 0 2px 5px #00000055;
+    z-index: 2;
+}
+
+.scenery span {
+    position: absolute;
+    font-size: 85px;
+    opacity: 0.8;
+    filter: drop-shadow(0 5px 5px #00000020);
+}
+
+.scenery-one {
+    left: 5%;
+    bottom: 85px;
+}
+
+.scenery-two {
+    left: 45%;
+    bottom: 95px;
+    font-size: 105px !important;
+}
+
+.scenery-three {
+    right: 5%;
+    bottom: 80px;
+}
+
+.world-object {
+    position: absolute;
+    z-index: 5;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.2s;
+}
+
+.world-object span {
+    font-size: 55px;
+    filter: drop-shadow(0 5px 4px #00000025);
+}
+
+.world-object small {
+    font-size: 11px;
+    font-weight: bold;
+    background: #ffffffdf;
+    color: #344e39;
+    padding: 5px 9px;
+    border-radius: 15px;
+    white-space: nowrap;
+}
+
+.world-object:hover {
+    transform: translateY(-8px) scale(1.12);
+}
+
+.world-object i {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background: #4e9456;
+    color: white;
+    font-size: 10px;
+    font-style: normal;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.world-foreground {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 75px;
+    background:
+        repeating-linear-gradient(
+            110deg,
+            transparent 0 15px,
+            #568f49 16px 19px,
+            transparent 20px 32px
+        ),
+        linear-gradient(180deg, #8bbd68, #477d43);
+    border-top: 7px solid #a5cd79;
+    z-index: 7;
+}
+
+.player {
+    position: absolute;
+    bottom: 53px;
+    font-size: 48px;
+    z-index: 9;
+    transition: left 0.08s linear;
+    filter: drop-shadow(0 5px 3px #00000030);
+}
+
+.game-hint {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    background: #ffffffcc;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #385c3e;
+}
+
+.game-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.movement-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.movement-controls button {
+    width: 50px;
+    height: 45px;
+    border-radius: 12px;
+    background: #315d3d;
+    color: white;
+    font-size: 24px;
+}
+
+.game-controls p {
+    font-size: 13px;
+    color: #728073;
+}
+
+.game-controls > span {
+    font-size: 11px;
+    font-weight: bold;
+    color: #56735b;
+}
+
+.exploration-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding: 18px 0;
+    border-top: 1px solid #d5dfd2;
+    color: #6b7c6c;
+    font-size: 13px;
+}
+
+/* INFORMATION POPUP */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #14271ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.object-popup {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: #f8fbf5;
+    padding: 40px 35px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 20px 60px #00000040;
+    animation: reveal 0.25s ease;
+}
+
+.close-popup {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    background: transparent;
+    font-size: 28px;
+    color: #526653;
+}
+
+.popup-icon {
+    display: block;
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.object-popup h2 {
+    font-size: 30px;
+    color: #294d34;
+    margin: 12px 0;
+}
+
+.object-popup p {
+    color: #68776a;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 15px 0 25px;
+}
+
+.popup-button {
+    background: #315d3d;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .sphere-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sphere-card {
+        min-height: 190px;
+    }
+
+    .discovery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .exploration-page {
+        padding: 25px 12px;
+    }
+
+    .game-viewport {
+        height: 380px;
+    }
+
+    .game-controls {
+        flex-wrap: wrap;
+    }
+
+    .game-controls p {
+        order: 3;
+        width: 100%;
+    }
+
+    .progress-step {
+        font-size: 10px;
+        padding: 8px 3px;
+    }
+
+    .scenery span {
+        font-size: 65px;
+    }
+
+    .world-object span {
+        font-size: 45px;
+    }
+
+    .intro-card {
+        padding: 45px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 12px;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .nav-user {
+        font-size: 11px;
+    }
+
+    .discovery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .discovery-card-front {
+        min-height: 160px;
+    }
+
+    .discovery-card-front > span {
+        font-size: 48px;
+    }
+
+
+    .discovery-categories {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .discovery-sphere {
+        padding: 25px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.04);
+    }
+
+    .discovery-sphere-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .discovery-sphere-heading h2 {
+        margin: 5px 0 0;
+        font-size: 26px;
+    }
+
+    .sphere-count {
+        font-size: 13px;
+        padding: 8px 13px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .discovery-environment {
+        margin-top: 25px;
+    }
+
+    .discovery-environment > h3 {
+        margin-bottom: 15px;
+        font-size: 17px;
+        opacity: 0.8;
+    }
+
+    .discovery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 15px;
+    }
+
+    @media (max-width: 600px) {
+        .discovery-sphere {
+            padding: 16px;
+        }
+
+        .discovery-sphere-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
+    .profile-card {
+        padding: 25px 15px;
+    }
+
+    .profile-stats {
+        gap: 6px;
+    }
+
+    .profile-stats div {
+        padding: 15px 5px;
+    }
+
+    .profile-stats strong {
+        font-size: 21px;
+    }
+
+    .profile-stats span {
+        font-size: 9px;
+    }
+
+    .exploration-header h1 {
+        font-size: 23px;
+    }
+
+    .exit-button {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .environment-progress {
+        gap: 4px;
+    }
+
+    .progress-step {
+        font-size: 9px;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+}

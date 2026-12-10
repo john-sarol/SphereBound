@@ -1,0 +1,373 @@
+import React, { useCallback, useEffect, useState } from "react";
+import CharacterController from "./CharacterController";
+
+const walkStep = 8;
+
+function updateTravel(previous, direction) {
+  const nextPosition = Math.max(
+    4,
+    Math.min(96, previous.position + direction * walkStep)
+  );
+  if (nextPosition === previous.position) return previous;
+
+  return {
+    ...previous,
+    position: nextPosition,
+    direction: direction > 0 ? "right" : "left"
+  };
+}
+
+const sphereExplorations = {
+  Biosphere: {
+    image: "biosphere.jpg",
+    topics: [
+      {
+        name: "Plants",
+        objects: [
+          { name: "Flower", icon: "🌼", fact: "Flowers help plants reproduce by attracting pollinators.", left: 12, bottom: 55 },
+          { name: "Tree", icon: "🌳", fact: "Trees provide food and shelter for many living things.", left: 28, bottom: 38 },
+          { name: "Bee", icon: "🐝", fact: "Bees pollinate flowers as they collect nectar and pollen.", left: 44, bottom: 64 },
+          { name: "Leaf", icon: "🍃", fact: "Leaves capture sunlight so plants can make food through photosynthesis.", left: 60, bottom: 42 },
+          { name: "Seed", icon: "🌱", fact: "A seed contains a young plant and can grow when conditions are right.", left: 76, bottom: 58 },
+          { name: "Mushroom", icon: "🍄", fact: "Mushrooms are fungi that help break down dead material in an ecosystem.", left: 90, bottom: 34 }
+        ]
+      },
+      {
+        name: "Animals",
+        objects: [
+          { name: "Bird", icon: "🐦", fact: "Birds help ecosystems by pollinating plants, spreading seeds, and controlling insects.", left: 12, bottom: 55 },
+          { name: "Butterfly", icon: "🦋", fact: "Butterflies carry pollen between flowers as they feed.", left: 28, bottom: 38 },
+          { name: "Deer", icon: "🦌", fact: "Deer are herbivores that help shape plant communities as they graze.", left: 44, bottom: 64 },
+          { name: "Frog", icon: "🐸", fact: "Frogs live in damp habitats and are sensitive to changes in their environment.", left: 60, bottom: 42 },
+          { name: "Fish", icon: "🐟", fact: "Fish are animals adapted to breathe and move underwater.", left: 76, bottom: 58 },
+          { name: "Ant", icon: "🐜", fact: "Ants help soil by moving and mixing tiny particles as they build nests.", left: 90, bottom: 34 }
+        ]
+      },
+      {
+        name: "Microorganisms",
+        objects: [
+          { name: "Bacteria", icon: "🦠", fact: "Many bacteria break down dead matter and return nutrients to the ecosystem.", left: 12, bottom: 55 },
+          { name: "Yeast", icon: "🧫", fact: "Yeast is a microscopic fungus used in baking and fermentation.", left: 28, bottom: 38 },
+          { name: "Algae", icon: "🧪", fact: "Microscopic algae make food using sunlight and release oxygen.", left: 44, bottom: 64 },
+          { name: "Protozoa", icon: "🔬", fact: "Protozoa are tiny single-celled organisms found in water and soil.", left: 60, bottom: 42 },
+          { name: "Archaea", icon: "🧬", fact: "Archaea are single-celled microbes that can live in many environments.", left: 76, bottom: 58 },
+          { name: "Virus", icon: "🧬", fact: "Viruses are microscopic particles that reproduce inside living host cells.", left: 90, bottom: 34 }
+        ]
+      }
+    ]
+  },
+  Atmosphere: {
+    image: "atmosphere.jpg",
+    topics: [
+      {
+        name: "Troposphere",
+        objects: [
+          { name: "Cloud", icon: "☁️", fact: "Almost all clouds and weather form in the troposphere, the lowest layer of the atmosphere.", left: 15, bottom: 54 },
+          { name: "Bird", icon: "🐦", fact: "Most birds fly within the lower atmosphere, where the air is dense enough to provide lift.", left: 30, bottom: 34 },
+          { name: "Airplane", icon: "✈️", fact: "Airplanes fly through the troposphere, where most of Earth's weather occurs.", left: 46, bottom: 45 },
+          { name: "Rain", icon: "🌧️", fact: "Rain forms when water droplets in clouds grow heavy enough to fall to the ground.", left: 62, bottom: 40 },
+          { name: "Wind", icon: "💨", fact: "Wind is moving air caused by differences in air pressure and temperature.", left: 78, bottom: 45 },
+          { name: "Lightning", icon: "⚡", fact: "Lightning is an electrical discharge that can occur inside clouds or between clouds and the ground.", left: 92, bottom: 50 }
+        ]
+      },
+      {
+        name: "Stratosphere",
+        objects: [
+          { name: "Ozone layer", icon: "🌤️", fact: "The ozone layer in the stratosphere absorbs much of the Sun's harmful ultraviolet radiation.", left: 14, bottom: 55 },
+          { name: "Jet plane", icon: "✈️", fact: "Some aircraft cruise in the lower stratosphere to avoid much of the weather below.", left: 30, bottom: 38 },
+          { name: "Weather balloon", icon: "🎈", fact: "Weather balloons rise through the stratosphere to measure temperature, pressure, and wind.", left: 46, bottom: 45 },
+          { name: "UV rays", icon: "☀️", fact: "Ultraviolet rays from the Sun are partly absorbed by ozone in the stratosphere.", left: 62, bottom: 45 },
+          { name: "Polar cloud", icon: "☁️", fact: "Very cold conditions over the poles can form special clouds in the stratosphere.", left: 78, bottom: 57 },
+          { name: "Ozone molecule", icon: "🫧", fact: "An ozone molecule contains three oxygen atoms and helps shield life from ultraviolet radiation.", left: 92, bottom: 33 }
+        ]
+      },
+      {
+        name: "Mesosphere",
+        objects: [
+          { name: "Meteor", icon: "☄️", fact: "Many meteors burn up as they travel through the mesosphere.", left: 14, bottom: 55 },
+          { name: "Noctilucent cloud", icon: "🌥️", fact: "These high-altitude clouds form from tiny ice crystals near the top of the mesosphere.", left: 30, bottom: 39 },
+          { name: "Thin air", icon: "💨", fact: "The mesosphere's air is extremely thin, so there are very few gas molecules.", left: 46, bottom: 45 },
+          { name: "Sounding rocket", icon: "🚀", fact: "Sounding rockets carry instruments into the upper atmosphere for short research flights.", left: 62, bottom: 42 },
+          { name: "Sodium layer", icon: "✨", fact: "Atoms left by meteors create a thin layer of sodium high in the mesosphere.", left: 78, bottom: 58 },
+          { name: "Ice crystals", icon: "❄️", fact: "Tiny ice crystals form noctilucent clouds in the very cold upper mesosphere.", left: 92, bottom: 34 }
+        ]
+      }
+    ]
+  },
+  Geosphere: {
+    image: "geosphere.jpg",
+    topics: [
+      {
+        name: "Crust",
+        objects: [
+          { name: "Rock", icon: "🪨", fact: "Earth's crust is the thin, solid outer layer where continents and ocean floors are found.", left: 12, bottom: 55 },
+          { name: "Fossil", icon: "🦴", fact: "Fossils preserved in rocks give clues about life from Earth's past.", left: 28, bottom: 38 },
+          { name: "Soil", icon: "🟤", fact: "Soil forms as rock breaks down and mixes with organic material.", left: 44, bottom: 64 },
+          { name: "Mountain", icon: "⛰️", fact: "Mountains form through processes such as tectonic movement and volcanism.", left: 60, bottom: 42 },
+          { name: "Mineral", icon: "💎", fact: "Minerals are naturally occurring solids that make up rocks.", left: 76, bottom: 58 },
+          { name: "Tectonic plate", icon: "🌍", fact: "Earth's crust and upper mantle are divided into slowly moving tectonic plates.", left: 90, bottom: 34 }
+        ]
+      },
+      {
+        name: "Mantle",
+        objects: [
+          { name: "Magma", icon: "🌋", fact: "Heat inside Earth causes very hot rock in the mantle to move slowly over time.", left: 12, bottom: 55 },
+          { name: "Convection", icon: "♨️", fact: "Slow convection in the mantle helps move Earth's tectonic plates.", left: 28, bottom: 38 },
+          { name: "Hot rock", icon: "🪨", fact: "Most of the mantle is solid rock that can flow very slowly under great heat and pressure.", left: 44, bottom: 64 },
+          { name: "Volcano", icon: "🌋", fact: "Volcanoes can bring melted rock and gases from deep inside Earth to the surface.", left: 60, bottom: 42 },
+          { name: "Diamond", icon: "💎", fact: "Some diamonds form deep in the mantle under intense heat and pressure.", left: 76, bottom: 58 },
+          { name: "Mantle mineral", icon: "🔶", fact: "Minerals such as olivine are common in Earth's mantle.", left: 90, bottom: 34 }
+        ]
+      },
+      {
+        name: "Core",
+        objects: [
+          { name: "Iron", icon: "⚙️", fact: "Earth's core is mostly made of iron and nickel.", left: 12, bottom: 55 },
+          { name: "Nickel", icon: "🔩", fact: "Nickel is mixed with iron in Earth's core.", left: 28, bottom: 38 },
+          { name: "Outer core", icon: "🟠", fact: "The outer core is a layer of hot, liquid metal surrounding the inner core.", left: 44, bottom: 64 },
+          { name: "Inner core", icon: "🔴", fact: "The inner core is solid because of the immense pressure at Earth's center.", left: 60, bottom: 42 },
+          { name: "Magnetic field", icon: "🧲", fact: "Movement in the liquid outer core helps generate Earth's magnetic field.", left: 76, bottom: 58 },
+          { name: "Earth's heat", icon: "🔥", fact: "Heat from Earth's interior helps drive slow changes throughout the planet.", left: 90, bottom: 34 }
+        ]
+      }
+    ]
+  },
+  Hydrosphere: {
+    image: "hydrosphere.jpg",
+    topics: [
+      {
+        name: "Oceans",
+        objects: [
+          { name: "Ocean", icon: "🌊", fact: "Oceans cover most of Earth's surface and contain most of its water.", left: 12, bottom: 55 },
+          { name: "Fish", icon: "🐠", fact: "Fish are adapted to live and breathe in water.", left: 28, bottom: 38 },
+          { name: "Coral", icon: "🪸", fact: "Coral reefs provide habitat for many ocean species.", left: 44, bottom: 64 },
+          { name: "Sea turtle", icon: "🐢", fact: "Sea turtles live in the ocean and return to land to lay eggs.", left: 60, bottom: 42 },
+          { name: "Waves", icon: "〰️", fact: "Waves carry energy across the ocean's surface.", left: 76, bottom: 58 },
+          { name: "Salt water", icon: "🧂", fact: "Most ocean water is salty because it contains dissolved minerals.", left: 90, bottom: 34 }
+        ]
+      },
+      {
+        name: "Rivers & Lakes",
+        objects: [
+          { name: "River", icon: "〰️", fact: "Rivers carry freshwater across the land and eventually flow into lakes or oceans.", left: 12, bottom: 55 },
+          { name: "Lake", icon: "💧", fact: "Lakes are bodies of water surrounded by land and can support many habitats.", left: 28, bottom: 38 },
+          { name: "Waterfall", icon: "🏞️", fact: "A waterfall forms where a river drops over a steep change in the land.", left: 44, bottom: 64 },
+          { name: "Salmon", icon: "🐟", fact: "Some salmon travel between freshwater rivers and the ocean.", left: 60, bottom: 42 },
+          { name: "Wetland", icon: "🪷", fact: "Wetlands are water-rich habitats that help filter water and support wildlife.", left: 76, bottom: 58 },
+          { name: "Freshwater", icon: "💧", fact: "Rivers and lakes hold a small but important part of Earth's freshwater.", left: 90, bottom: 34 }
+        ]
+      },
+      {
+        name: "Ice & Glaciers",
+        objects: [
+          { name: "Glacier", icon: "🧊", fact: "Glaciers are large masses of ice that move slowly over land.", left: 12, bottom: 55 },
+          { name: "Iceberg", icon: "❄️", fact: "Icebergs break off glaciers or ice shelves and float in the ocean.", left: 28, bottom: 38 },
+          { name: "Snowflake", icon: "❄️", fact: "Snowflakes form when water vapor freezes into ice crystals in clouds.", left: 44, bottom: 64 },
+          { name: "Meltwater", icon: "💧", fact: "Meltwater from glaciers can flow into streams, rivers, and lakes.", left: 60, bottom: 42 },
+          { name: "Ice sheet", icon: "🧊", fact: "Ice sheets are vast masses of glacial ice covering large areas of land.", left: 76, bottom: 58 },
+          { name: "Polar bear", icon: "🐻‍❄️", fact: "Polar bears depend on sea ice as a habitat for hunting and travel.", left: 90, bottom: 34 }
+        ]
+      }
+    ]
+  }
+};
+
+function ExplorationEnvironment({ startingSphere, onBack }) {
+  const [travel, setTravel] = useState({
+    position: 8,
+    direction: "right"
+  });
+  const [selectedTopicIndex, setSelectedTopicIndex] = useState(0);
+  const [discoveredObjects, setDiscoveredObjects] = useState({});
+  const [activeObject, setActiveObject] = useState(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const currentSphereName = sphereExplorations[startingSphere]
+    ? startingSphere
+    : "Biosphere";
+  const isAtmosphere = currentSphereName === "Atmosphere";
+  const sphere = sphereExplorations[currentSphereName];
+  const topic = sphere.topics[selectedTopicIndex];
+  const characterPosition = 5 + travel.position * 0.78;
+  const cameraOffset = Math.max(0, characterPosition - 24);
+  const sceneKey = `${currentSphereName}-${topic.name}`;
+  const discoveredCount = topic.objects.filter(
+    (object) => discoveredObjects[`${sceneKey}-${object.name}`]
+  ).length;
+
+  const movePlayer = useCallback((direction) => {
+    const nextPosition = travel.position + direction * walkStep;
+    const nextTopicIndex = selectedTopicIndex + direction;
+    const reachedLayerEdge = nextPosition >= 96
+      && direction > 0
+      && nextTopicIndex < sphere.topics.length;
+    const returnedToPreviousLayer = nextPosition <= 4
+      && direction < 0
+      && nextTopicIndex >= 0;
+
+    if (reachedLayerEdge || returnedToPreviousLayer) {
+      setSelectedTopicIndex(nextTopicIndex);
+      setActiveObject(null);
+      setTravel((previous) => ({
+        ...previous,
+        position: direction > 0 ? 8 : 92,
+        direction: direction > 0 ? "right" : "left"
+      }));
+      return;
+    }
+
+    setTravel((previous) => updateTravel(previous, direction));
+  }, [selectedTopicIndex, sphere.topics.length, travel.position]);
+
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        movePlayer(direction);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [movePlayer]);
+
+  function discoverObject(object) {
+    const objectKey = `${sceneKey}-${object.name}`;
+    setDiscoveredObjects((previous) => ({ ...previous, [objectKey]: true }));
+    setActiveObject(object);
+  }
+
+  function selectTopic(index) {
+    setSelectedTopicIndex(index);
+    setActiveObject(null);
+    setTravel((previous) => ({ ...previous, position: 8, direction: "right" }));
+  }
+
+  return (
+    <div className="exploration-page">
+      <header className="exploration-nav">
+        <button
+          className="exploration-menu-toggle"
+          type="button"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
+          onClick={() => setIsMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <a className="exploration-brand" href="#explore" aria-label="Earthscape home">
+          EARTH<span>SCAPE</span>
+          <span className="exploration-brand-globe" aria-hidden="true">🌎</span>
+        </a>
+        {isMenuOpen && (
+          <div className="exploration-menu">
+            <button type="button" onClick={onBack}>Exit exploration</button>
+          </div>
+        )}
+      </header>
+
+      <main className="exploration-content" id="explore">
+        <div className="exploration-heading">
+          <div>
+            <p className="exploration-eyebrow">EXPLORING {currentSphereName.toUpperCase()}</p>
+            <h1>{topic.name}</h1>
+          </div>
+          <button className="exploration-exit" type="button" onClick={onBack}>Exit</button>
+        </div>
+
+        <div className="exploration-tabs" role="tablist" aria-label={`${currentSphereName} topics`}>
+          {sphere.topics.map((item, index) => (
+            <button
+              key={item.name}
+              id={`topic-tab-${index}`}
+              className={index === selectedTopicIndex ? "exploration-tab active" : "exploration-tab"}
+              type="button"
+              role="tab"
+              aria-selected={index === selectedTopicIndex}
+              aria-controls="exploration-scene"
+              onClick={() => selectTopic(index)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+
+        <section
+          className={`exploration-scene${isAtmosphere ? " atmosphere-scene" : ""}`}
+          id="exploration-scene"
+          role="tabpanel"
+          aria-labelledby={`topic-tab-${selectedTopicIndex}`}
+        >
+          <div className="scene-title">{topic.name}</div>
+          <div className="scene-discovery-prompt">
+            {discoveredCount === topic.objects.length
+              ? "ALL OBJECTS DISCOVERED"
+              : "CLICK OBJECTS TO DISCOVER"}
+          </div>
+          <div
+            className={`scene-world${isAtmosphere ? ` atmosphere-world atmosphere-layer-${selectedTopicIndex}` : ""}`}
+            style={{
+              transform: `translateX(-${cameraOffset}%)`,
+              backgroundImage: isAtmosphere
+                ? undefined
+                : `linear-gradient(180deg, rgba(214, 242, 250, 0.18), rgba(214, 242, 250, 0.04)), url("${process.env.PUBLIC_URL}/assets/${sphere.image}")`
+            }}
+          >
+            {isAtmosphere && <span className="scene-tree" aria-hidden="true">🌳</span>}
+            {topic.objects.map((object) => {
+              const objectKey = `${sceneKey}-${object.name}`;
+              const isDiscovered = Boolean(discoveredObjects[objectKey]);
+
+              return (
+                <button
+                  key={object.name}
+                  className={`scene-object${isDiscovered ? " discovered" : ""}${isAtmosphere ? " atmosphere-object" : ""}`}
+                  style={{ left: `${object.left}%`, bottom: `${object.bottom}%` }}
+                  type="button"
+                  aria-label={`Discover ${object.name}`}
+                  aria-pressed={isDiscovered}
+                  onClick={() => discoverObject(object)}
+                >
+                  <span className="scene-object-icon" aria-hidden="true">{object.icon}</span>
+                  <span className="scene-object-name">{object.name}</span>
+                  {isDiscovered && <span className="scene-object-check" aria-label="Discovered">✓</span>}
+                </button>
+              );
+            })}
+            <CharacterController position={characterPosition} direction={travel.direction} />
+          </div>
+          <div className="scene-walk-controls" aria-label="Move the character">
+            <span>
+              {sphere.topics[selectedTopicIndex + 1]
+                ? `Walk to ${sphere.topics[selectedTopicIndex + 1].name}`
+                : "Walk around the scene"}
+            </span>
+            <button type="button" aria-label="Walk left" onClick={() => movePlayer(-1)}>←</button>
+            <button type="button" aria-label="Walk right" onClick={() => movePlayer(1)}>→</button>
+          </div>
+          <div className="scene-progress" aria-live="polite">
+            {discoveredCount} / {topic.objects.length} discovered
+          </div>
+          {activeObject && (
+            <div className="scene-fact" role="status">
+              <button
+                className="scene-fact-close"
+                type="button"
+                aria-label="Close discovery"
+                onClick={() => setActiveObject(null)}
+              >
+                ×
+              </button>
+              <strong>{activeObject.name}</strong>
+              <p>{activeObject.fact}</p>
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export default ExplorationEnvironment;

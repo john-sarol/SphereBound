@@ -1,1 +1,67 @@
 
+import React from "react";
+import "../styles/ObjectInfo.css";
+
+function ObjectInfoCard({ object, sphere, environment, onClose }) {
+    if (!object) {
+        return null;
+    }
+
+    return (
+        <div className="object-info-overlay">
+            <div className="object-info-card">
+
+                <button
+                    className="object-close"
+                    onClick={onClose}
+                >
+                    ×
+                </button>
+
+                <div className="object-info-icon">
+                    {object.image ? (
+                        <img
+                            src={object.image}
+                            alt={object.name}
+                        />
+                    ) : (
+                        object.icon
+                    )}
+                </div>
+
+                <span className="object-info-label">
+                    DISCOVERED OBJECT
+                </span>
+
+                <h2>{object.name}</h2>
+
+                <p>{object.info}</p>
+
+                <div className="object-info-details">
+                    <p>
+                        <strong>Earth Sphere:</strong> {sphere}
+                    </p>
+
+                    <p>
+                        <strong>Environment:</strong> {environment}
+                    </p>
+
+                    <p>
+                        <strong>Origin:</strong> {object.origin}
+                    </p>
+                </div>
+
+                <button
+                    className="object-done-button"
+                    onClick={onClose}
+                >
+                    CONTINUE EXPLORING
+                </button>
+
+            </div>
+        </div>
+    );
+}
+
+export default ObjectInfoCard;
+

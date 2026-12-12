@@ -30,22 +30,22 @@ return (
 
             <div className="about-cards">
                 <div className="about-card">
-                    <h3>🌿 Biosphere</h3>
+                    <h3>Biosphere</h3>
                     <p>Learn about living organisms and ecosystems.</p>
                 </div>
 
                 <div className="about-card">
-                    <h3>⛰️ Geosphere</h3>
+                    <h3>Geosphere</h3>
                     <p>Discover rocks, soil, and Earth's structure.</p>
                 </div>
 
                 <div className="about-card">
-                    <h3>☁️ Atmosphere</h3>
+                    <h3>Atmosphere</h3>
                     <p>Explore the air and gases surrounding Earth.</p>
                 </div>
 
                 <div className="about-card">
-                    <h3>💧 Hydrosphere</h3>
+                    <h3>Hydrosphere</h3>
                     <p>Learn about Earth's water resources.</p>
                 </div>
             </div>

@@ -8,7 +8,7 @@ function Navbar() {
 
             {/* LOGO */}
             <div className="navbar-logo">
-                🌎 EARTH<span>SCAPE</span>
+                SPHEREBOUND<span>SCAPE</span>
             </div>
 
             {/* NAVIGATION LINKS */}

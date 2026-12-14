@@ -1,27 +1,26 @@
+
 import React from "react";
 import { NavLink } from "react-router-dom";
 import "./Navbar.css";
 
-function Navbar() {
+function Navbar({ onLogout }) {
     return (
         <nav className="navbar">
 
-            {/* LOGO */}
             <div className="navbar-logo">
                 SPHEREBOUND<span>SCAPE</span>
             </div>
 
-            {/* NAVIGATION LINKS */}
             <ul className="navbar-links">
 
                 <li>
-                    <NavLink to="/" end>
+                    <NavLink to="/home">
                         Home
                     </NavLink>
                 </li>
 
                 <li>
-                    <NavLink to="/discovery">
+                    <NavLink to="/discoveries">
                         Discovery
                     </NavLink>
                 </li>
@@ -36,6 +35,16 @@ function Navbar() {
                     <NavLink to="/profile">
                         Profile
                     </NavLink>
+                </li>
+
+                <li>
+                    <button
+                        type="button"
+                        className="navbar-logout"
+                        onClick={onLogout}
+                    >
+                        Logout
+                    </button>
                 </li>
 
             </ul>

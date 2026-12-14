@@ -1,54 +1,111 @@
-import React from "react";
+import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar({ onLogout }) {
+
+    const [isOpen, setIsOpen] = useState(false);
+
+    const closeMenu = () => {
+        setIsOpen(false);
+    };
+
     return (
-        <nav className="navbar">
+        <>
+            {/* HAMBURGER BUTTON */}
+            <button
+                className="hamburger-btn"
+                onClick={() => setIsOpen(!isOpen)}
+            >
+                {isOpen ? "✕" : "☰"}
+            </button>
 
-            <div className="navbar-logo">
-                SPHEREBOUND<span>SCAPE</span>
-            </div>
+            {/* DARK OVERLAY */}
+            {isOpen && (
+                <div
+                    className="navbar-overlay"
+                    onClick={closeMenu}
+                ></div>
+            )}
 
-            <ul className="navbar-links">
+            {/* LEFT SIDEBAR */}
+            <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
 
-                <li>
-                    <NavLink to="/home">
-                        Home
-                    </NavLink>
-                </li>
+                <div className="sidebar-header">
 
-                <li>
-                    <NavLink to="/discoveries">
-                        Discovery
-                    </NavLink>
-                </li>
+                    <h2>
+                        SPHERE<span>BOUND</span>
+                    </h2>
 
-                <li>
-                    <NavLink to="/about">
-                        About
-                    </NavLink>
-                </li>
-
-                <li>
-                    <NavLink to="/profile">
-                        Profile
-                    </NavLink>
-                </li>
-
-                <li>
                     <button
-                        type="button"
-                        className="navbar-logout"
-                        onClick={onLogout}
+                        className="sidebar-close"
+                        onClick={closeMenu}
                     >
-                        Logout
+                        ✕
                     </button>
-                </li>
 
-            </ul>
+                </div>
 
-        </nav>
+                <div className="sidebar-content">
+
+                    <p className="sidebar-label">
+                        MAIN MENU
+                    </p>
+
+                    <ul className="sidebar-links">
+
+                        <li>
+                            <NavLink to="/home" onClick={closeMenu}>
+                                🏠 Home
+                            </NavLink>
+                        </li>
+
+                        <li>
+                            <NavLink to="/discovery" onClick={closeMenu}>
+                                🌎 Discovery
+                            </NavLink>
+                        </li>
+
+                        <li>
+                            <NavLink to="/discoveries" onClick={closeMenu}>
+                                🔍 My Discoveries
+                            </NavLink>
+                        </li>
+
+                        <li>
+                            <NavLink to="/profile" onClick={closeMenu}>
+                                👤 Profile
+                            </NavLink>
+                        </li>
+
+                        <li>
+                            <NavLink to="/about" onClick={closeMenu}>
+                                ℹ️ About
+                            </NavLink>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <div className="sidebar-footer">
+
+                    <button
+                        className="sidebar-logout"
+                        onClick={() => {
+                            closeMenu();
+                            if (onLogout) onLogout();
+                        }}
+                    >
+                        ↪ Logout
+                    </button>
+
+                    <p>SPHEREBOUNDSCAPE</p>
+
+                </div>
+
+            </aside>
+        </>
     );
 }
 

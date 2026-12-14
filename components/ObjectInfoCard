@@ -1,1 +1,72 @@
 
+import React from "react";
+import "../styles/ObjectInfo.css";
+
+function ObjectInfoCard({ object, sphere, environment, onClose }) {
+    if (!object) {
+        return null;
+    }
+
+    const sphereName = typeof sphere === "object" ? sphere?.name : sphere;
+    const environmentName = typeof environment === "object" ? environment?.name : environment;
+
+    return (
+        <div className="object-info-overlay">
+            <div className="object-info-card">
+
+                <button
+                    type="button"
+                    className="object-close"
+                    onClick={onClose}
+                    aria-label="Close object information"
+                >
+                    ×
+                </button>
+
+                <div className="object-info-icon">
+                    {object.image ? (
+                        <img
+                            src={object.image}
+                            alt={object.name}
+                        />
+                    ) : (
+                        <span>{object.icon}</span>
+                    )}
+                </div>
+
+                <span className="object-info-label">
+                    DISCOVERED OBJECT
+                </span>
+
+                <h2>{object.name}</h2>
+
+                <p>{object.info}</p>
+
+                <div className="object-info-details">
+                    <p>
+                        <strong>Earth Sphere:</strong> {sphereName}
+                    </p>
+
+                    <p>
+                        <strong>Environment:</strong> {environmentName}
+                    </p>
+
+                    <p>
+                        <strong>Origin:</strong> {object.origin}
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    className="object-done-button"
+                    onClick={onClose}
+                >
+                    CONTINUE EXPLORING
+                </button>
+
+            </div>
+        </div>
+    );
+}
+
+export default ObjectInfoCard;

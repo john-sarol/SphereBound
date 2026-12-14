@@ -1,12 +1,13 @@
 import React, { useState } from "react";
-import "../styles/Auth.css";
+import "../Auth.css";
 
 function Login({ onLogin, onGoToRegister }) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         if (!username.trim() || !password) {
@@ -16,8 +17,18 @@ function Login({ onLogin, onGoToRegister }) {
 
         setError("");
 
-        if (onLogin) {
-            onLogin(username.trim(), password);
+        if (!onLogin) {
+            setError("Login is currently unavailable.");
+            return;
+        }
+
+        setIsSubmitting(true);
+        try {
+            await onLogin(username.trim(), password);
+        } catch (requestError) {
+            setError(requestError.message || "Login failed. Please try again.");
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -27,18 +38,22 @@ function Login({ onLogin, onGoToRegister }) {
                 <h1>SphereBound</h1>
                 <p>Welcome back, explorer!</p>
 
-                <label>Username</label>
+                <label htmlFor="login-username">Username</label>
                 <input
+                    id="login-username"
                     type="text"
+                    autoComplete="username"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Enter your username"
                     required
                 />
 
-                <label>Password</label>
+                <label htmlFor="login-password">Password</label>
                 <input
+                    id="login-password"
                     type="password"
+                    autoComplete="current-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
@@ -47,8 +62,8 @@ function Login({ onLogin, onGoToRegister }) {
 
                 {error && <p className="auth-error">{error}</p>}
 
-                <button type="submit" className="auth-button">
-                    LOGIN
+                <button type="submit" className="auth-button" disabled={isSubmitting}>
+                    {isSubmitting ? "SIGNING IN..." : "LOGIN"}
                 </button>
 
                 <p className="auth-switch">

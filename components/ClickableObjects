@@ -1,66 +1,539 @@
-import React from "react";
-import "../styles/ObjectInfo.css";
+import React, { useMemo } from "react";
 
-function ObjectInfoCard({ object, sphere, environment, onClose }) {
-    if (!object) {
-        return null;
+export const sphereData = [
+    {
+        id: "atmosphere",
+        name: "Atmosphere",
+        icon: "☁️",
+        description: "The atmosphere is the layer of gases surrounding Earth. It protects living things and helps regulate the planet's temperature.",
+        environments: [
+            {
+                id: "troposphere",
+                name: "Troposphere",
+                icon: "🌦️",
+                description: "The lowest atmospheric layer, where most weather happens.",
+                objects: [
+                    {
+                        id: "cloud",
+                        name: "Cloud",
+                        icon: "☁️",
+                        origin: "Forms when water vapor cools and condenses in the atmosphere.",
+                        info: "Clouds are collections of tiny water droplets or ice crystals suspended in the air.",
+                        x: 15,
+                        y: 25
+                    },
+                    {
+                        id: "rain",
+                        name: "Rain",
+                        icon: "🌧️",
+                        origin: "Forms when water droplets in clouds become heavy enough to fall.",
+                        info: "Rain is liquid precipitation that returns water from the atmosphere to Earth's surface.",
+                        x: 48,
+                        y: 45
+                    },
+                    {
+                        id: "lightning",
+                        name: "Lightning",
+                        icon: "⚡",
+                        origin: "Develops from electrical charges within storm clouds or between clouds and the ground.",
+                        info: "Lightning is a powerful electrical discharge that commonly occurs during thunderstorms.",
+                        x: 78,
+                        y: 20
+                    }
+                ]
+            },
+            {
+                id: "stratosphere",
+                name: "Stratosphere",
+                icon: "🌤️",
+                description: "The atmospheric layer above the troposphere. It contains the ozone layer.",
+                objects: [
+                    {
+                        id: "ozone",
+                        name: "Ozone Layer",
+                        icon: "🛡️",
+                        origin: "Found naturally in the stratosphere.",
+                        info: "The ozone layer absorbs much of the Sun's harmful ultraviolet radiation.",
+                        x: 20,
+                        y: 30
+                    },
+                    {
+                        id: "aircraft",
+                        name: "High-Altitude Aircraft",
+                        icon: "✈️",
+                        origin: "Human-made aircraft that can fly near the lower stratosphere.",
+                        info: "Some aircraft fly at high altitudes near the boundary between the troposphere and stratosphere.",
+                        x: 55,
+                        y: 18
+                    },
+                    {
+                        id: "weather-balloon",
+                        name: "Weather Balloon",
+                        icon: "🎈",
+                        origin: "Released from Earth's surface for atmospheric observations.",
+                        info: "Weather balloons carry instruments that measure atmospheric conditions at different heights.",
+                        x: 82,
+                        y: 42
+                    }
+                ]
+            },
+            {
+                id: "upper-atmosphere",
+                name: "Upper Atmosphere",
+                icon: "🌌",
+                description: "The high atmospheric regions where phenomena such as auroras occur.",
+                objects: [
+                    {
+                        id: "aurora",
+                        name: "Aurora",
+                        icon: "🌌",
+                        origin: "Occurs when charged particles from space interact with gases in the upper atmosphere.",
+                        info: "Auroras create colorful lights in the sky, especially near Earth's polar regions.",
+                        x: 18,
+                        y: 25
+                    },
+                    {
+                        id: "meteor",
+                        name: "Meteor",
+                        icon: "🌠",
+                        origin: "Produced when a small space object enters Earth's atmosphere and heats up.",
+                        info: "A meteor is the streak of light seen when a space rock burns through the atmosphere.",
+                        x: 52,
+                        y: 40
+                    },
+                    {
+                        id: "satellite",
+                        name: "Satellite",
+                        icon: "🛰️",
+                        origin: "Artificial satellites are launched from Earth into orbit.",
+                        info: "Satellites orbit Earth and help with communication, navigation, and observation.",
+                        x: 80,
+                        y: 18
+                    }
+                ]
+            }
+        ]
+    },
+
+    {
+        id: "hydrosphere",
+        name: "Hydrosphere",
+        icon: "💧",
+        description: "The hydrosphere includes all water on Earth, including oceans, rivers, lakes, groundwater, and frozen water.",
+        environments: [
+            {
+                id: "freshwater",
+                name: "Freshwater",
+                icon: "🏞️",
+                description: "Water found in rivers, lakes, streams, and other freshwater sources.",
+                objects: [
+                    {
+                        id: "river",
+                        name: "River",
+                        icon: "🏞️",
+                        origin: "Forms from rainfall, melting snow, springs, and smaller streams.",
+                        info: "Rivers are flowing bodies of freshwater that move toward lakes, seas, or oceans.",
+                        x: 15,
+                        y: 35
+                    },
+                    {
+                        id: "lake",
+                        name: "Lake",
+                        icon: "💧",
+                        origin: "Forms in natural depressions or basins in Earth's surface.",
+                        info: "Lakes are inland bodies of standing water surrounded by land.",
+                        x: 48,
+                        y: 20
+                    },
+                    {
+                        id: "waterfall",
+                        name: "Waterfall",
+                        icon: "🌊",
+                        origin: "Forms where flowing water drops over a steep change in elevation.",
+                        info: "A waterfall occurs when river or stream water flows over a cliff or steep rock formation.",
+                        x: 80,
+                        y: 42
+                    }
+                ]
+            },
+            {
+                id: "marine",
+                name: "Marine Environment",
+                icon: "🌊",
+                description: "Saltwater environments such as oceans and seas.",
+                objects: [
+                    {
+                        id: "waves",
+                        name: "Waves",
+                        icon: "🌊",
+                        origin: "Formed mainly by wind transferring energy to the surface of ocean water.",
+                        info: "Waves are movements of energy through water, commonly seen as the rising and falling motion of the ocean's surface.",
+                        x: 18,
+                        y: 25
+                    },
+
+                    {
+                        id: "coral",
+                        name: "Coral Reef",
+                        icon: "🪸",
+                        origin: "Built by colonies of tiny marine animals called coral polyps.",
+                        info: "Coral reefs provide habitats for many marine organisms.",
+                        x: 52,
+                        y: 45
+                    },
+                    {
+                        id: "dolphin",
+                        name: "Dolphin",
+                        icon: "🐬",
+                        origin: "Lives in oceans and some river systems.",
+                        info: "Dolphins are intelligent aquatic mammals that breathe air through a blowhole.",
+                        x: 82,
+                        y: 20
+                    }
+                ]
+            },
+            {
+                id: "frozen-water",
+                name: "Frozen Water",
+                icon: "❄️",
+                description: "Water stored in frozen forms such as glaciers and ice sheets.",
+                objects: [
+                    {
+                        id: "iceberg",
+                        name: "Iceberg",
+                        icon: "🧊",
+                        origin: "Breaks away from glaciers or ice shelves and floats in water.",
+                        info: "Icebergs are large pieces of freshwater ice floating in oceans or seas.",
+                        x: 15,
+                        y: 30
+                    },
+                    {
+                        id: "glacier",
+                        name: "Glacier",
+                        icon: "🏔️",
+                        origin: "Forms when layers of snow accumulate and compress into ice over many years.",
+                        info: "Glaciers are large, slowly moving masses of ice found mainly in cold regions.",
+                        x: 50,
+                        y: 18
+                    },
+                    {
+                        id: "snowflake",
+                        name: "Snowflake",
+                        icon: "❄️",
+                        origin: "Forms when water vapor freezes into ice crystals in cold clouds.",
+                        info: "Snowflakes are ice crystals that fall from clouds as snow.",
+                        x: 80,
+                        y: 40
+                    }
+                ]
+            }
+        ]
+    },
+
+    {
+        id: "geosphere",
+        name: "Geosphere",
+        icon: "⛰️",
+        description: "The geosphere refers to Earth's solid parts, including rocks, minerals, soil, landforms, and the layers beneath the surface.",
+        environments: [
+            {
+                id: "landforms",
+                name: "Landforms",
+                icon: "🏔️",
+                description: "Natural physical features found on Earth's surface.",
+                objects: [
+                    {
+                        id: "mountain",
+                        name: "Mountain",
+                        icon: "⛰️",
+                        origin: "Forms through tectonic activity, volcanic processes, and erosion.",
+                        info: "Mountains are elevated areas of land that rise prominently above their surroundings.",
+                        x: 18,
+                        y: 25
+                    },
+                    {
+                        id: "volcano",
+                        name: "Volcano",
+                        icon: "🌋",
+                        origin: "Forms where magma reaches or approaches Earth's surface.",
+                        info: "Volcanoes are openings in Earth's crust through which magma, gases, and ash may escape.",
+                        x: 52,
+                        y: 42
+                    },
+                    {
+                        id: "desert",
+                        name: "Desert",
+                        icon: "🏜️",
+                        origin: "Develops in regions that receive very little precipitation.",
+                        info: "Deserts are dry environments that may contain sand, rocks, and specially adapted life.",
+                        x: 82,
+                        y: 20
+                    }
+                ]
+            },
+            {
+                id: "rocks-minerals",
+                name: "Rocks and Minerals",
+                icon: "💎",
+                description: "Natural solid materials that make up Earth's crust.",
+                objects: [
+                    {
+                        id: "granite",
+                        name: "Granite",
+                        icon: "🪨",
+                        origin: "Forms when magma cools slowly beneath Earth's surface.",
+                        info: "Granite is an igneous rock commonly made of quartz, feldspar, and mica.",
+                        x: 18,
+                        y: 40
+                    },
+                    {
+                        id: "crystal",
+                        name: "Crystal",
+                        icon: "💎",
+                        origin: "Forms naturally as minerals develop an organized crystal structure.",
+                        info: "Crystals have atoms arranged in repeating patterns that create distinct shapes.",
+                        x: 50,
+                        y: 20
+                    },
+                    {
+                        id: "gold",
+                        name: "Gold",
+                        icon: "🪙",
+                        origin: "Occurs naturally in rocks and mineral deposits.",
+                        info: "Gold is a valuable metallic element found in Earth's crust.",
+                        x: 82,
+                        y: 42
+                    }
+                ]
+            },
+            {
+                id: "soil-underground",
+                name: "Soil and Underground",
+                icon: "🌱",
+                description: "The ground materials and underground features of Earth.",
+                objects: [
+                    {
+                        id: "soil",
+                        name: "Soil",
+                        icon: "🌱",
+                        origin: "Develops through the breakdown of rocks and the addition of organic matter.",
+                        info: "Soil supports plant growth and provides habitats for many organisms.",
+                        x: 18,
+                        y: 25
+                    },
+                    {
+                        id: "cave",
+                        name: "Cave",
+                        icon: "🕳️",
+                        origin: "Often forms through the gradual dissolution of rocks by water.",
+                        info: "Caves are natural underground spaces that can contain unique geological formations.",
+                        x: 52,
+                        y: 42
+                    },
+                    {
+                        id: "fossil",
+                        name: "Fossil",
+                        icon: "🦴",
+                        origin: "Forms when remains or traces of ancient organisms are preserved in rock.",
+                        info: "Fossils provide evidence of past life and help scientists study Earth's history.",
+                        x: 82,
+                        y: 20
+                    }
+                ]
+            }
+        ]
+    },
+
+    {
+        id: "biosphere",
+        name: "Biosphere",
+        icon: "🌿",
+        description: "The biosphere includes all living organisms on Earth and the environments where they live.",
+        environments: [
+            {
+                id: "forest",
+                name: "Forest",
+                icon: "🌳",
+                description: "An ecosystem dominated by trees and other vegetation.",
+                objects: [
+                    {
+                        id: "tree",
+                        name: "Tree",
+                        icon: "🌳",
+                        origin: "Grows from seeds or other plant reproductive structures.",
+                        info: "Trees provide oxygen, shelter, food, and habitats for many living organisms.",
+                        x: 18,
+                        y: 25
+                    },
+                    {
+                        id: "deer",
+                        name: "Deer",
+                        icon: "🦌",
+                        origin: "Lives in forests, grasslands, and other natural habitats.",
+                        info: "Deer are herbivorous mammals that feed on leaves, grass, and other vegetation.",
+                        x: 52,
+                        y: 42
+                    },
+                    {
+                        id: "mushroom",
+                        name: "Mushroom",
+                        icon: "🍄",
+                        origin: "Grows from fungal organisms, often in moist environments.",
+                        info: "Mushrooms are the reproductive structures of certain fungi. Many help decompose organic matter.",
+                        x: 82,
+                        y: 20
+                    }
+                ]
+            },
+            {
+                id: "grassland",
+                name: "Grassland",
+                icon: "🌾",
+                description: "An ecosystem where grasses are the main vegetation.",
+                objects: [
+                    {
+                        id: "grass",
+                        name: "Grass",
+                        icon: "🌾",
+                        origin: "Grows naturally in open areas with suitable soil and climate.",
+                        info: "Grasses provide food and shelter for many animals in grassland ecosystems.",
+                        x: 18,
+                        y: 35
+                    },
+                    {
+                        id: "lion",
+                        name: "Lion",
+                        icon: "🦁",
+                        origin: "Native to parts of Africa and a small region of India.",
+                        info: "Lions are large carnivorous mammals that live in groups called prides.",
+                        x: 52,
+                        y: 20
+                    },
+                    {
+                        id: "zebra",
+                        name: "Zebra",
+                        icon: "🦓",
+                        origin: "Native to African grasslands and savannas.",
+                        info: "Zebras are grazing mammals recognized by their black-and-white stripes.",
+                        x: 82,
+                        y: 42
+                    }
+                ]
+            },
+            {
+                id: "aquatic-ecosystem",
+                name: "Aquatic Ecosystem",
+                icon: "🐠",
+                description: "An ecosystem where organisms live in freshwater or marine environments.",
+                objects: [
+                    {
+                        id: "fish",
+                        name: "Fish",
+                        icon: "🐠",
+                        origin: "Lives in freshwater and saltwater habitats.",
+                        info: "Fish are aquatic vertebrates that generally breathe through gills.",
+                        x: 18,
+                        y: 25
+                    },
+                    {
+                        id: "seagrass",
+                        name: "Seagrass",
+                        icon: "🌿",
+                        origin: "Grows in shallow coastal marine waters.",
+                        info: "Seagrasses are flowering plants that form underwater meadows and provide habitats for marine life.",
+                        x: 52,
+                        y: 42
+                    },
+                    {
+                        id: "turtle",
+                        name: "Sea Turtle",
+                        icon: "🐢",
+                        origin: "Lives in marine environments and comes ashore to lay eggs.",
+                        info: "Sea turtles are marine reptiles that spend most of their lives in the ocean.",
+                        x: 82,
+                        y: 20
+                    }
+                ]
+            }
+        ]
     }
+];
+
+function ClickableObjects({
+    objects,
+    sceneKey,
+    discoveredObjects,
+    isAtmosphere,
+    onClick
+}) {
+    const positions = useMemo(() => {
+        const shuffledObjects = objects.map((object) => ({
+            object: object,
+            left: 12 + Math.random() * 76,
+            bottom: 18 + Math.random() * 42
+        }));
+
+        return shuffledObjects;
+    }, [objects, sceneKey]);
 
     return (
-        <div className="object-info-overlay">
-            <div className="object-info-card">
+        <>
+            {positions.map(({ object, left, bottom }) => {
+                const objectKey = sceneKey + "-" + object.id;
 
-                <button
-                    className="object-close"
-                    onClick={onClose}
-                >
-                    ×
-                </button>
+                const isDiscovered = Boolean(
+                    discoveredObjects[objectKey]
+                );
 
-                <div className="object-info-icon">
-                    {object.image ? (
-                        <img
-                            src={object.image}
-                            alt={object.name}
-                        />
-                    ) : (
-                        object.icon
-                    )}
-                </div>
+                return (
+                    <button
+                        key={object.id}
+                        className={
+                            "scene-object" +
+                            (isDiscovered ? " discovered" : "") +
+                            (isAtmosphere ? " atmosphere-object" : "")
+                        }
+                        style={{
+                            left: left + "%",
+                            bottom: bottom + "%"
+                        }}
+                        type="button"
+                        aria-label={"Discover " + object.name}
+                        aria-pressed={isDiscovered}
+                        onClick={() => onClick(object)}
+                    >
+                        <span
+                            className="scene-object-icon"
+                            aria-hidden="true"
+                        >
+                            {object.image ? (
+                                <img
+                                    src={object.image}
+                                    alt={object.name}
+                                    className="scene-object-image"
+                                />
+                            ) : (
+                                object.icon
+                            )}
+                        </span>
 
-                <span className="object-info-label">
-                    DISCOVERED OBJECT
-                </span>
+                        <span className="scene-object-name">
+                            {object.name}
+                        </span>
 
-                <h2>{object.name}</h2>
-
-                <p>{object.info}</p>
-
-                <div className="object-info-details">
-                    <p>
-                        <strong>Earth Sphere:</strong> {sphere}
-                    </p>
-
-                    <p>
-                        <strong>Environment:</strong> {environment}
-                    </p>
-
-                    <p>
-                        <strong>Origin:</strong> {object.origin}
-                    </p>
-                </div>
-
-                <button
-                    className="object-done-button"
-                    onClick={onClose}
-                >
-                    CONTINUE EXPLORING
-                </button>
-
-            </div>
-        </div>
+                        {isDiscovered && (
+                            <span
+                                className="scene-object-check"
+                                aria-label="Discovered"
+                            >
+                                ✓
+                            </span>
+                        )}
+                    </button>
+                );
+            })}
+        </>
     );
 }
 
-export default ObjectInfoCard;
-
+export default ClickableObjects;

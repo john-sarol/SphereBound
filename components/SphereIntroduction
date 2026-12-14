@@ -1,0 +1,68 @@
+
+import React from "react";
+import "../styles/SphereIntroduction.css";
+
+function SphereIntroduction({ sphere, onStart, onClose }) {
+    if (!sphere) {
+        return null;
+    }
+
+    return (
+        <div className="sphere-intro-overlay">
+            <div className="sphere-intro-card">
+
+                <button
+                    type="button"
+                    className="intro-close"
+                    onClick={onClose}
+                    aria-label="Close introduction"
+                >
+                    ×
+                </button>
+
+                <span className="intro-icon">
+                    {sphere.icon}
+                </span>
+
+                <span className="intro-label">
+                    EXPLORE THE EARTH
+                </span>
+
+                <h1>{sphere.name}</h1>
+
+                <p className="intro-description">
+                    {sphere.description}
+                </p>
+
+                <h3>Areas to Explore</h3>
+
+                <div className="intro-environments">
+                    {sphere.environments.map((environment) => (
+                        <div
+                            className="intro-environment"
+                            key={environment.id}
+                        >
+                            <span>{environment.icon}</span>
+
+                            <div>
+                                <strong>{environment.name}</strong>
+                                <p>{environment.description}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <button
+                    type="button"
+                    className="intro-start-button"
+                    onClick={() => onStart(sphere)}
+                >
+                    START EXPLORING
+                </button>
+
+            </div>
+        </div>
+    );
+}
+
+export default SphereIntroduction;
